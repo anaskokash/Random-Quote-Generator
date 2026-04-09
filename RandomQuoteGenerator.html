@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Random Quote</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+body {
+  font-family: 'Montserrat', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  transition: background 0.5s;
+}
+.quote-container {
+  background: rgba(255,255,255,0.9);
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+  max-width: 500px;
+}
+#quote { font-size: 1.5em; color: #333; }
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: none;
+  background: #ff6b6b;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+button:hover { background: #ff8787; }
+</style>
+</head>
+<body>
+<div class="quote-container">
+  <p id="quote">Click below to generate a quote!</p>
+  <button id="newQuote">New Quote</button>
+</div>
+<script>
+const quotes = [
+  "The best way to predict the future is to invent it.",
+  "Life is 10% what happens to us and 90% how we react to it.",
+  "Your limitation—it's only your imagination.",
+  "Push yourself, because no one else is going to do it for you."
+];
+
+const colors = ["#FFB6C1", "#ADD8E6", "#90EE90", "#FFD700", "#FF7F50", "#BA55D3"];
+
+const quoteEl = document.getElementById('quote');
+const btn = document.getElementById('newQuote');
+
+btn.addEventListener('click', () => {
+  const randomIndex = Math.floor(Math.random() * quotes.length);
+  const randomColor = colors[Math.floor(Math.random() * colors.length)];
+  quoteEl.textContent = quotes[randomIndex];
+  document.body.style.background = randomColor;
+});
+</script>
+</body>
+</html>
